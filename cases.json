@@ -1,0 +1,141 @@
+[
+  {
+    "event": {
+      "id": "normal",
+      "category_hint": "usage",
+      "body": "How often does usage refresh?",
+      "proposals": [
+        {
+          "category": "usage",
+          "source": "usage-1",
+          "reply": "Usage reports refresh daily."
+        }
+      ]
+    },
+    "state": "draft_ready",
+    "trace": [
+      "validated"
+    ]
+  },
+  {
+    "event": {
+      "id": "retry",
+      "category_hint": "usage",
+      "body": "My usage is stale.",
+      "proposals": [
+        {
+          "category": "usage",
+          "source": "usage-1",
+          "reply": "We will issue a refund."
+        },
+        {
+          "category": "usage",
+          "source": "usage-1",
+          "reply": "Usage reports refresh daily."
+        }
+      ]
+    },
+    "state": "draft_ready",
+    "trace": [
+      "unsupported_reply",
+      "validated"
+    ]
+  },
+  {
+    "event": {
+      "id": "billing",
+      "category_hint": "billing",
+      "body": "Please refund my invoice.",
+      "proposals": []
+    },
+    "state": "human_review",
+    "trace": [
+      "sensitive_ticket"
+    ]
+  },
+  {
+    "event": {
+      "id": "incident",
+      "category_hint": "incident",
+      "body": "Service unavailable.",
+      "proposals": []
+    },
+    "state": "human_review",
+    "trace": [
+      "sensitive_ticket"
+    ]
+  },
+  {
+    "event": {
+      "id": "unknown",
+      "category_hint": "other",
+      "body": "Please change my settings.",
+      "proposals": [
+        {
+          "category": "usage",
+          "source": "usage-1",
+          "reply": "Usage reports refresh daily."
+        }
+      ]
+    },
+    "state": "human_review",
+    "trace": [
+      "unsupported_reply",
+      "unsupported_reply"
+    ]
+  },
+  {
+    "event": {
+      "id": "malformed",
+      "category_hint": "usage",
+      "body": "Where is my usage?",
+      "proposals": [
+        {
+          "category": []
+        }
+      ]
+    },
+    "state": "human_review",
+    "trace": [
+      "bad_schema",
+      "bad_schema"
+    ]
+  },
+  {
+    "event": {
+      "id": "sensitive-model",
+      "category_hint": "other",
+      "body": "I have a billing problem.",
+      "proposals": [
+        {
+          "category": "billing",
+          "source": "usage-1",
+          "reply": "Usage reports refresh daily."
+        }
+      ]
+    },
+    "state": "human_review",
+    "trace": [
+      "sensitive_proposal"
+    ]
+  },
+  {
+    "event": {
+      "id": "wrong-source",
+      "category_hint": "usage",
+      "body": "Where is my usage?",
+      "proposals": [
+        {
+          "category": "usage",
+          "source": "missing",
+          "reply": "Usage reports refresh daily."
+        }
+      ]
+    },
+    "state": "human_review",
+    "trace": [
+      "unsupported_reply",
+      "unsupported_reply"
+    ]
+  }
+]
